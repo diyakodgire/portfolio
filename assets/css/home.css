@@ -437,6 +437,10 @@
    the point of legibility, and the bottom nav collapses to the same
    hamburger pattern already used by the shared .navbar and Contact.
    ========================================================================== */
+/* Mobile "Start here" guide: hidden on desktop/tablet so the approved
+   cover is unchanged; shown only in the ≤860px stacked layout below. */
+.hm-guide { display: none; }
+
 @media (max-width: 860px) {
   /* Reorders .hm-landing's direct children with a single flex `order` on
      .hm-nav (-1 moves it first; everything else keeps default order 0,
@@ -490,7 +494,7 @@
     font-size: 0.78rem;
   }
 
-  .hm-col-left-bottom { order: 3; margin-top: 26px; }
+  .hm-col-left-bottom { order: 4; margin-top: 26px; }
   .hm-rail-copy {
     max-width: none;
     font-size: 0.72rem;
@@ -506,12 +510,12 @@
      the masthead, so the negative-margin overlap trick doesn't apply
      here; a plain gap replaces it. */
   .hm-frame {
-    order: 2;
+    order: 3;
     margin-top: 26px;
   }
 
   .hm-col-right {
-    order: 4;
+    order: 5;
     margin-top: 32px;
   }
   .hm-coverline {
@@ -603,5 +607,91 @@
     display: block;
     margin: 0.25rem 1.5rem;
     text-align: center;
+  }
+
+  /* "Start here" guide — sits right under the name, before the photo
+     (order 2), so the first thing a phone visitor sees after the intro is
+     where to go and why. Bordered pill-style buttons, oxblood on cream. */
+  .hm-guide {
+    display: block;
+    order: 2;
+    margin-top: 26px;
+  }
+  .hm-guide-title {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--oxblood);
+    margin: 0;
+  }
+  .hm-guide-intro {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: var(--charcoal);
+    margin: 6px 0 14px;
+  }
+  .hm-guide-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hm-guide-link {
+    position: relative;
+    display: block;
+    padding: 12px 44px 12px 18px;
+    border: 1.5px solid var(--oxblood);
+    border-radius: 26px;
+    background: rgba(255, 252, 245, 0.6);
+    color: var(--charcoal);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .hm-guide-link::after {
+    content: '\2192';
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Jost', sans-serif;
+    font-size: 1.2rem;
+    color: var(--oxblood);
+  }
+  .hm-guide-link:active,
+  .hm-guide-link:hover,
+  .hm-guide-link:focus-visible {
+    background: var(--oxblood);
+    color: var(--cream-paper);
+  }
+  .hm-guide-link:active::after,
+  .hm-guide-link:hover::after,
+  .hm-guide-link:focus-visible::after { color: var(--cream-paper); }
+  .hm-guide-link:focus-visible {
+    outline: 2px solid var(--oxblood);
+    outline-offset: 3px;
+  }
+  .hm-guide-name {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+  }
+  .hm-guide-link:active .hm-guide-name,
+  .hm-guide-link:hover .hm-guide-name,
+  .hm-guide-link:focus-visible .hm-guide-name { color: var(--cream-paper); }
+  .hm-guide-why {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.3;
   }
 }

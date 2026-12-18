@@ -79,6 +79,11 @@
 .pj-stamp--nextstop   { left: 45.625%; top: 57.237%; width: 19.861%; }
 .pj-stamp--ontheway   { left: 67.014%; top: 61.184%; width: 31.25%;  }
 
+/* Mobile-only directions and stamp captions: hidden here, shown only in
+   the ≤580px block at the bottom, so desktop and tablet are unchanged. */
+.pj-mobile-intro,
+.pj-stamp-cap { display: none; }
+
 /* ==========================================================================
    Tablet (~768px): recompose into a wrapping flow, roughly 3 per row.
    Real stamps keep more visual weight than placeholders — same hierarchy
@@ -135,4 +140,72 @@
   .pj-stamp--newroute   { width: 132px; }
   .pj-stamp--nextstop   { width: 114px; }
   .pj-stamp--ontheway   { width: 178px; }
+
+  /* Directions under the heading, then a caption under every stamp: the
+     clickable ones say "Tap to open" plus what the visitor will learn,
+     the placeholders just say "Coming soon". Clickable stamps move to the
+     top so the first thing a visitor sees is something they can open. */
+  .pj-heading { margin-bottom: 0.9rem; }
+
+  .pj-mobile-intro {
+    display: block;
+    max-width: 330px;
+    margin: 0 auto 1.9rem;
+    padding: 0 1rem;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: var(--maroon-deep);
+  }
+  .pj-mobile-intro strong {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pj-stage { align-items: start; }
+
+  .pj-stamp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+  }
+  .pj-stamp--real { order: -1; }
+
+  .pj-stamp-cap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+    text-align: center;
+    width: 150px;
+  }
+  .pj-stamp-tap {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--maroon-deep);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+  .pj-stamp-why {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.25;
+    color: var(--maroon-deep);
+  }
+  .pj-stamp-cap--soon {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(74, 16, 23, 0.55);
+  }
 }

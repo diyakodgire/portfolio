@@ -218,6 +218,21 @@
     // lands over the pavement below the doors, never overlapping them. It
     // shares the same hover-preview/activate wiring as the doorway button
     // in setup() below — hovering or clicking either one behaves identically.
+    // Mobile-only tap hint (shown at <=640px by door-transition.css,
+    // display:none everywhere else, so desktop is unchanged). Lives inside
+    // .stage so it stays pinned to the doors at every phone size, and it is
+    // purely visual (aria-hidden, pointer-events:none): taps go straight
+    // through to the doorway button underneath.
+    var hintLayer =
+      '<div class="door-transition__hint" aria-hidden="true">' +
+      '<span class="door-transition__hint-label">Tap the door to come inside</span>' +
+      '<svg class="door-transition__hint-arrow" viewBox="0 0 60 120" focusable="false">' +
+      '<path d="M30 6 C 18 34, 42 58, 30 104" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M12 84 L30 108 L48 84" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>' +
+      '<span class="door-transition__hint-ring"></span>' +
+      '</div>';
+
     var phraseLayer =
       '<button type="button" class="door-transition__phrase" data-dt-phrase ' +
       'aria-label="Enter the site — open the doorway">' +
@@ -233,6 +248,7 @@
       '<div class="door-transition__door door-transition__door--right">' + doorRightContent + '</div>' +
       frameLayer +
       enterLayer +
+      hintLayer +
       '</div>' +
       '</div>' +
       // Deliberately OUTSIDE .door-transition__scene: .scene itself carries
